@@ -1,0 +1,192 @@
+
+// ==================================
+// 1. أزرار زيادة ونقصان الكمية
+// ==================================
+
+const quantityBoxes = document.querySelectorAll(".quantity-box");
+
+quantityBoxes.forEach((box) => {
+    const minusButton = box.querySelector("button:first-of-type");
+    const plusButton = box.querySelector("button:last-of-type");
+    const input = box.querySelector("input");
+
+    plusButton.addEventListener("click", () => {
+        let quantity = parseFloat(input.value);
+        input.value = (quantity + 0.5).toFixed(1);
+    });
+
+    minusButton.addEventListener("click", () => {
+        let quantity = parseFloat(input.value);
+
+        if (quantity > 0.5) {
+            input.value = (quantity - 0.5).toFixed(1);
+        }
+    });
+});
+
+
+// ==================================
+// 2. سلة المشتريات
+// ==================================
+
+const cartItems = [];
+
+const cartContainer = document.getElementById("cart-items");
+const cartTotal = document.getElementById("cart-total");
+
+const addButtons = document.querySelectorAll(".add-to-cart");
+
+addButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const productCard = button.closest(".product-card");
+
+        const productName =
+            productCard.querySelector("h3").textContent;
+
+        const quantity = parseFloat(
+            productCard.querySelector(".product-quantity").value
+        );
+
+        const sizeSelect =
+            productCard.querySelector(".product-size");
+
+        const size = sizeSelect
+            ? sizeSelect.value
+            : "بدون تحديد";
+
+        const unit = productCard.dataset.unit;
+
+        const price = parseFloat(productCard.dataset.price);
+
+        if (!quantity || quantity <= 0) {
+            alert("الرجاء تحديد كمية صحيحة");
+            return;
+        }
+
+        if (!price || price <= 0) {
+            alert("سعر المنتج غير محدد");
+            return;
+        }
+
+        cartItems.push({
+            name: productName,
+            size: size,
+            quantity: quantity,
+            unit: unit,
+            price: price
+        });
+
+        renderCart();
+
+    });
+
+});
+
+
+// ==================================
+// 3. عرض السلة وحساب المجموع
+// ==================================
+
+function renderCart() {
+
+    cartContainer.innerHTML = "";
+  if (cartItems.length === 0) {
+
+    cartContainer.innerHTML = "<p>سلتك فارغة حالياً</p>";
+
+    cartTotal.textContent = "0.00";
+
+    return;
+
+}  
+
+    let total = 0;
+
+ 
+
+cartItems.forEach((item, index) => {
+
+    const lineTotal = item.quantity * item.price;
+
+    total += lineTotal;
+
+    const product = document.createElement("div");
+
+    product.style.marginBottom = "15px";
+
+    const productInfo = document.createElement("p");
+
+    productInfo.textContent =
+        item.name + " - " +
+        item.size + " - " +
+        item.quantity + " كلغ" +
+        " × " + item.price + " دج" +
+        " = " + lineTotal.toFixed(2) + " دج";
+
+    const minusButton = document.createElement("button");
+    minusButton.textContent = "−";
+
+    const plusButton = document.createElement("button");
+    plusButton.textContent = "+";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "حذف المنتج 🗑️";
+
+    [minusButton, plusButton, deleteButton].forEach((button) => {
+        button.style.margin = "5px";
+        button.style.padding = "7px 12px";
+        button.style.cursor = "pointer";
+        button.style.border = "none";
+        button.style.borderRadius = "6px";
+        button.style.color = "white";
+    });
+
+    minusButton.style.backgroundColor = "#ef8f00";
+    plusButton.style.backgroundColor = "#2e7d32";
+    deleteButton.style.backgroundColor = "#c62828";
+
+    minusButton.addEventListener("click", () => {
+        if (item.quantity > 0.5) {
+            item.quantity = Number((item.quantity - 0.5).toFixed(1));
+            renderCart();
+        }
+    });
+
+    plusButton.addEventListener("click", () => {
+        item.quantity = Number((item.quantity + 0.5).toFixed(1));
+        renderCart();
+    });
+
+    deleteButton.addEventListener("click", () => {
+        cartItems.splice(index, 1);
+        renderCart();
+    });
+
+    product.appendChild(productInfo);
+    product.appendChild(minusButton);
+    product.appendChild(plusButton);
+    product.appendChild(deleteButton);
+
+    cartContainer.appendChild(product);
+
+});
+
+
+
+    cartTotal.textContent = total.toFixed(2);
+
+}
+
+// زر إفراغ السلة بالكامل
+
+const clearCartButton = document.getElementById("clear-cart");
+
+clearCartButton.addEventListener("click", () => {
+
+    cartItems.length = 0;
+
+    renderCart();
+
+});

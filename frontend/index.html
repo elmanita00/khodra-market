@@ -1,0 +1,216 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#164b35">
+    <meta name="description" content="Khodra Market - خضرتك وفواكهك الطازجة حتى لباب دارك في قصر البخاري">
+
+    <title>Khodra Market</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+
+    <!-- رأس المتجر والشعار -->
+    <header class="header">
+
+        <div class="logo">
+
+            <img
+                src="images/logo.png"
+                alt="Khodra Market Logo"
+                class="logo-img"
+            >
+
+            <h1>welcome to Khodra Market</h1>
+
+            <p>خضرة فريشكا حتى لباب دارك</p>
+
+        </div>
+
+       <nav class="navbar">
+
+    <a href="#top">الرئيسية</a>
+    <a href="#products">المنتجات</a>
+    <a href="#">من نحن</a>
+    <a href="#faq-section">الأسئلة الشائعة</a>
+    <a href="#">اتصل بنا</a>
+
+       </nav>
+    </header>
+
+
+    <!-- الواجهة الرئيسية -->
+    <main class="hero">
+
+        <h2>خضرتك الطازجة تبدأ من هنا</h2>
+
+        <p>
+            أجود الخضر والفواكه، نختاروها بعناية
+            ونوصلوهالك حتى لباب دارك.
+        </p>
+
+        <a href="#products" class="hero-btn">
+            تصفح منتجاتنا
+        </a>
+
+    </main>
+
+
+    <!-- قسم المنتجات -->
+    <section class="products" id="products">
+
+        <h2>منتجاتنا الطازجة</h2>
+
+        <p class="products-intro">
+            اختار واش تحب من خضرتنا وفواكهنا
+        </p>
+
+
+        <!-- البحث المباشر عن المنتجات -->
+        <div class="product-search-container">
+
+            <label for="product-search">
+                ابحث عن المنتج
+            </label>
+
+            <div class="product-search-box">
+
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="مثلاً: طماطم، بطاطا، تفاح..."
+                    autocomplete="off"
+                    aria-label="ابحث عن منتج"
+                    aria-controls="product-search-suggestions"
+                >
+
+                <button
+                    type="button"
+                    id="clear-product-search"
+                    aria-label="مسح البحث"
+                    hidden
+                >
+                    ✕
+                </button>
+
+            </div>
+
+            <!-- اقتراحات البحث -->
+            <div
+                id="product-search-suggestions"
+                class="product-search-suggestions"
+                role="listbox"
+                hidden
+            >
+            </div>
+
+        </div>
+
+
+        <!-- قائمة التصنيفات -->
+        <div class="categories-navigation">
+
+            <div
+                id="categories-list"
+                class="categories-list"
+            >
+            </div>
+
+        </div>
+
+
+        <!-- المنتجات -->
+        <div
+            class="products-grid"
+            id="products-grid"
+        >
+        </div>
+
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="faq-section" id="faq-section" hidden>
+
+        <div class="faq-heading">
+
+            <span class="faq-subtitle">KHODRA MARKET</span>
+
+            <h2>الأسئلة الشائعة</h2>
+
+            <p>إجابات على أكثر الأسئلة التي تهم زبائننا</p>
+
+        </div>
+
+        <div
+            class="faq-list"
+            id="faq-list"
+        >
+        </div>
+
+    </section>
+
+
+    <!-- سلة المشتريات -->
+
+
+    <!-- سلة المشتريات -->
+    <section class="cart-section" id="cart-section">
+
+        <h2>🛒 سلة مشترياتك</h2>
+
+        <div id="cart-items">
+
+            <p>سلتك فارغة حالياً</p>
+
+        </div>
+
+        <button
+            type="button"
+            id="clear-cart"
+        >
+            إفراغ السلة بالكامل 🗑️
+        </button>
+
+        <div class="cart-total">
+
+            <h3>
+                المجموع:
+                <span id="cart-total">0</span>
+                دج
+            </h3>
+
+        </div>
+
+    </section>
+
+
+    <!-- أيقونة السلة العائمة -->
+    <a
+        href="#cart-section"
+        id="floating-cart"
+        aria-label="الانتقال إلى سلة المشتريات"
+        aria-controls="cart-section"
+    >
+        <span class="floating-cart-icon" aria-hidden="true">🛒</span>
+
+        <span
+            id="floating-cart-count"
+            class="floating-cart-count"
+            aria-live="polite"
+            aria-atomic="true"
+        >0</span>
+    </a>
+
+
+    <!-- ملفات JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+```

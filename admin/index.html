@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم خضرة ماركت</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>Khodra Market</h2>
+            <p>لوحة الإدارة 🌿</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="active" data-section="dashboard">الرئيسية</a>
+            <a href="#" data-section="products">المنتجات</a>
+            <a href="#" data-section="orders">الطلبات</a>
+            <a href="#" data-section="categories">التصنيفات</a>
+            <a href="#" data-section="faqs">الأسئلة الشائعة</a>
+            <a href="#" data-section="settings">إعدادات المتجر</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <h1 id="page-title">الرئيسية</h1>
+            <p>مرحباً بك في لوحة تحكم خضرة ماركت 🌿</p>
+        </header>
+
+        <!-- الرئيسية -->
+        <section class="admin-section active" id="dashboard">
+
+            <div class="dashboard-content">
+                <h2>نظرة عامة على المتجر</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>مبيعات اليوم</h3>
+                        <p id="today-sales">0 دج</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>عدد المنتجات</h3>
+                        <p id="products-count">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>الطلبات الجديدة</h3>
+                        <p id="new-orders-count">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>الطلبات المسلّمة</h3>
+                        <p id="delivered-orders-count">0</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="orders-section">
+                <h2>آخر الطلبات</h2>
+                <div id="orders-list">
+                    <p>جاري تحميل الطلبات...</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- المنتجات -->
+        <section class="admin-section" id="products">
+
+            <div class="section-heading">
+                <h2>إدارة المنتجات</h2>
+
+                <button id="show-product-form" type="button">
+                    + إضافة منتج
+                </button>
+            </div>
+
+            <div id="product-form-container" hidden>
+
+                <h3 id="product-form-title">إضافة منتج جديد</h3>
+
+                <form id="product-form">
+
+                    <input type="hidden" id="product-id">
+
+                    <label for="product-name">اسم المنتج</label>
+                    <input type="text" id="product-name" required maxlength="150">
+
+                    <label for="product-price">السعر</label>
+                    <input type="number" id="product-price" min="0" step="0.01" required>
+
+                    <label for="product-unit">وحدة البيع</label>
+                    <select id="product-unit" required>
+                        <option value="kg">كيلوغرام (kg)</option>
+                        <option value="piece">بالقطعة (piece)</option>
+                    </select>
+
+                    <label for="product-description">الوصف</label>
+                    <textarea id="product-description"></textarea>
+
+                    <label>صورة المنتج</label>
+
+                    <div class="image-input-actions">
+
+                        <button type="button" id="open-camera">
+                            <span>📷</span>
+                            تصوير بالكاميرا
+                        </button>
+
+                        <button type="button" id="open-gallery" class="secondary-button">
+                            <span>🖼️</span>
+                            اختيار صورة
+                        </button>
+
+                    </div>
+
+                    <!-- اختيار صورة من المعرض أو الكمبيوتر -->
+                    <input
+                        type="file"
+                        id="product-image"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <!-- فتح كاميرا الهاتف -->
+                    <input
+                        type="file"
+                        id="product-camera"
+                        accept="image/*"
+                        capture="environment"
+                        hidden
+                    >
+
+                    <div class="image-preview-container">
+                        <p>معاينة الصورة:</p>
+
+                        <img
+                            id="product-image-preview"
+                            src=""
+                            alt="معاينة صورة المنتج"
+                            hidden
+                        >
+
+                        <button
+                            type="button"
+                            id="remove-product-image"
+                            class="remove-image-button"
+                            hidden
+                        >
+                            إزالة الصورة المختارة
+                        </button>
+                    </div>
+
+                    <label for="product-category">التصنيف</label>
+                    <select id="product-category">
+                        <option value="">بدون تصنيف</option>
+                    </select>
+
+                    <label class="availability-label">
+                        <input type="checkbox" id="product-available" checked>
+                        المنتج متوفر
+                    </label>
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="save-product">
+                            حفظ المنتج
+                        </button>
+
+                        <button type="button" id="cancel-product-form">
+                            إلغاء
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="product-search-container">
+                <input
+                    type="search"
+                    id="products-search"
+                    placeholder="ابحث عن منتج بالاسم..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div id="products-list">
+                <p>جاري تحميل المنتجات...</p>
+            </div>
+
+        </section>
+
+        <!-- الطلبات -->
+        <section class="admin-section" id="orders">
+
+            <h2>إدارة الطلبات</h2>
+
+            <div id="all-orders-list">
+                <p>جاري تحميل الطلبات...</p>
+            </div>
+
+        </section>
+
+        <!-- التصنيفات -->
+        <section class="admin-section" id="categories">
+
+            <div class="section-heading">
+                <h2>إدارة التصنيفات</h2>
+
+                <button id="show-category-form" type="button">
+                    + إضافة تصنيف
+                </button>
+            </div>
+
+            <div id="category-form-container" hidden>
+
+                <h3 id="category-form-title">
+                    إضافة تصنيف جديد
+                </h3>
+
+                <form id="category-form">
+
+                    <input type="hidden" id="category-id">
+
+                    <label for="category-name">اسم التصنيف</label>
+
+                    <input
+                        type="text"
+                        id="category-name"
+                        maxlength="100"
+                        placeholder="مثلاً: فواكه، خضر..."
+                        required
+                    >
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="save-category">
+                            حفظ التصنيف
+                        </button>
+
+                        <button type="button" id="cancel-category-form">
+                            إلغاء
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+           <div class="product-search-container">
+    <input
+        type="search"
+        id="categories-search"
+        placeholder="ابحث عن تصنيف بالاسم..."
+        autocomplete="off"
+    >
+</div>
+
+<div id="categories-list">
+    <p>جاري تحميل التصنيفات...</p>
+</div>
+
+            <!-- صفحة المنتجات داخل التصنيف -->
+            <div id="category-details-container" hidden>
+
+                <div class="section-heading">
+                    <h2 id="category-details-title"></h2>
+
+                    <button type="button" id="back-to-categories">
+                        الرجوع إلى التصنيفات
+                    </button>
+                </div>
+
+                <button type="button" id="add-product-to-category">
+                    + إضافة منتج لهذا التصنيف
+                </button>
+
+                <div id="category-products-search-container">
+                    <input
+                        type="search"
+                        id="category-products-search"
+                        placeholder="ابحث داخل هذا التصنيف..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div id="category-products-list">
+                    <p>جاري تحميل المنتجات...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        
+              <!-- الأسئلة الشائعة -->
+        <section class="admin-section" id="faqs">
+
+            <h2>إدارة الأسئلة الشائعة</h2>
+
+            <p>
+                يمكنك إضافة أو تعديل خمسة أسئلة وأجوبتها،
+                والأسئلة الفارغة لن تظهر للزبائن.
+            </p>
+
+            <form id="faqs-form">
+
+                <div id="faqs-list">
+
+                    <!-- السؤال الأول -->
+                    <div class="faq-admin-card">
+                        <h3>السؤال 1</h3>
+
+                        <label for="faq-question-1">السؤال</label>
+                        <input
+                            type="text"
+                            id="faq-question-1"
+                            maxlength="500"
+                            placeholder="اكتب السؤال..."
+                        >
+
+                        <label for="faq-answer-1">الإجابة</label>
+                        <textarea
+                            id="faq-answer-1"
+                            placeholder="اكتب الإجابة..."
+                        ></textarea>
+                    </div>
+
+                    <!-- السؤال الثاني -->
+                    <div class="faq-admin-card">
+                        <h3>السؤال 2</h3>
+
+                        <label for="faq-question-2">السؤال</label>
+                        <input
+                            type="text"
+                            id="faq-question-2"
+                            maxlength="500"
+                            placeholder="اكتب السؤال..."
+                        >
+
+                        <label for="faq-answer-2">الإجابة</label>
+                        <textarea
+                            id="faq-answer-2"
+                            placeholder="اكتب الإجابة..."
+                        ></textarea>
+                    </div>
+
+                    <!-- السؤال الثالث -->
+                    <div class="faq-admin-card">
+                        <h3>السؤال 3</h3>
+
+                        <label for="faq-question-3">السؤال</label>
+                        <input
+                            type="text"
+                            id="faq-question-3"
+                            maxlength="500"
+                            placeholder="اكتب السؤال..."
+                        >
+
+                        <label for="faq-answer-3">الإجابة</label>
+                        <textarea
+                            id="faq-answer-3"
+                            placeholder="اكتب الإجابة..."
+                        ></textarea>
+                    </div>
+
+                    <!-- السؤال الرابع -->
+                    <div class="faq-admin-card">
+                        <h3>السؤال 4</h3>
+
+                        <label for="faq-question-4">السؤال</label>
+                        <input
+                            type="text"
+                            id="faq-question-4"
+                            maxlength="500"
+                            placeholder="اكتب السؤال..."
+                        >
+
+                        <label for="faq-answer-4">الإجابة</label>
+                        <textarea
+                            id="faq-answer-4"
+                            placeholder="اكتب الإجابة..."
+                        ></textarea>
+                    </div>
+
+                    <!-- السؤال الخامس -->
+                    <div class="faq-admin-card">
+                        <h3>السؤال 5</h3>
+
+                        <label for="faq-question-5">السؤال</label>
+                        <input
+                            type="text"
+                            id="faq-question-5"
+                            maxlength="500"
+                            placeholder="اكتب السؤال..."
+                        >
+
+                        <label for="faq-answer-5">الإجابة</label>
+                        <textarea
+                            id="faq-answer-5"
+                            placeholder="اكتب الإجابة..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="save-faqs">
+                    حفظ الأسئلة والأجوبة
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- إعدادات المتجر -->
+        <section class="admin-section" id="settings">
+
+            <h2>إعدادات المتجر</h2>
+
+            <p>
+                سيتم تجهيز إعدادات المتجر في المرحلة القادمة.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>
