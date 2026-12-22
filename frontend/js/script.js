@@ -326,7 +326,7 @@ function renderAllCategories() {
     products.forEach((product) => {
         const categoryId =
             product.category_id === null ||
-            product.category_id === undefined
+                product.category_id === undefined
                 ? "uncategorized"
                 : Number(product.category_id);
 
@@ -511,15 +511,14 @@ function createProductCard(product) {
     const imageUrl = getProductImage(product.image_url);
 
     card.innerHTML = `
-        ${
-            imageUrl
-                ? `<img
+        ${imageUrl
+            ? `<img
                     src="${escapeHTML(imageUrl)}"
                     alt="${escapeHTML(product.name)}"
                     class="product-img"
                     loading="lazy"
                 >`
-                : `<div class="product-no-image">لا توجد صورة</div>`
+            : `<div class="product-no-image">لا توجد صورة</div>`
         }
 
         <h3>${escapeHTML(product.name)}</h3>
@@ -528,14 +527,37 @@ function createProductCard(product) {
             ${Number(product.price).toFixed(2)} دج / ${unitLabel}
         </p>
 
-        <p class="product-status">متوفر</p>
+       <p class="product-status">متوفر</p>
 
-        ${
-            product.description
-                ? `<p class="product-description">
+${Array.isArray(product.sizes) && product.sizes.length > 0
+            ? `
+            <div class="product-size-box">
+                <label for="product-size-${product.id}">
+                    اختر الحجم:
+                </label>
+
+                <select
+                    id="product-size-${product.id}"
+                    class="product-size"
+                >
+                    <option value="">اختر الحجم</option>
+
+                    ${product.sizes.map(size => `
+                        <option value="${escapeHTML(size)}">
+                            ${escapeHTML(size)}
+                        </option>
+                    `).join("")}
+                </select>
+            </div>
+        `
+            : ""
+        }
+
+        ${product.description
+            ? `<p class="product-description">
                     ${escapeHTML(product.description)}
                 </p>`
-                : ""
+            : ""
         }
 
         <div class="quantity-box">
@@ -920,9 +942,21 @@ productsGrid.addEventListener("click", (event) => {
         alert("عذراً، هذا المنتج غير متوفر حالياً.");
         return;
     }
-
     const unit = getProductUnit(product.unit);
     const input = card.querySelector(".product-quantity");
+
+    // قراءة الحجم المختار إذا كان المنتج يستعمل الأحجام
+    const sizeInput = card.querySelector(".product-size");
+    const size = sizeInput ? sizeInput.value : null;
+
+    // إجبار الزبون على اختيار الحجم
+    if (Array.isArray(product.sizes) && product.sizes.length > 0) {
+        if (!size) {
+            alert("يرجى اختيار حجم المنتج أولاً");
+            sizeInput.focus();
+            return;
+        }
+    }
 
     const quantity = normalizeQuantity(
         parseFloat(input.value),
@@ -936,8 +970,10 @@ productsGrid.addEventListener("click", (event) => {
         name: product.name,
         quantity,
         price: Number(product.price),
-        unit
+        unit,
+        size
     });
+
 
     renderCart();
 
@@ -974,7 +1010,9 @@ function renderCart() {
         const unitLabel = item.unit === "kg" ? "كلغ" : "قطعة";
 
         info.textContent =
-            `${item.name} - ${item.quantity} ${unitLabel}` +
+            `${item.name}` +
+            (item.size ? ` - الحجم: ${item.size}` : "") +
+            ` - ${item.quantity} ${unitLabel}` +
             ` × ${item.price} دج = ${lineTotal.toFixed(2)} دج`;
 
         productElement.appendChild(info);
