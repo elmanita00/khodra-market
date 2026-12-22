@@ -34,6 +34,22 @@ const cameraInput = document.getElementById("product-camera");
 const imagePreview = document.getElementById("product-image-preview");
 const removeImageButton = document.getElementById("remove-product-image");
 
+// خيارات أحجام المنتج
+const productHasSizes = document.getElementById("product-has-sizes");
+const productSizesOptions = document.getElementById("product-sizes-options");
+
+// إظهار أو إخفاء خيارات الأحجام
+function toggleProductSizesOptions() {
+    productSizesOptions.hidden = !productHasSizes.checked;
+}
+
+// متابعة تغيير حالة التفعيل
+productHasSizes.addEventListener("change", toggleProductSizesOptions);
+
+// الحالة الأولية
+toggleProductSizesOptions();
+
+
 const productsSearch = document.getElementById("products-search");
 const categoryProductsSearch = document.getElementById("category-products-search");
 const categoriesSearch = document.getElementById("categories-search");
@@ -714,6 +730,7 @@ categoryProductsSearch.addEventListener(
 
 function resetProductForm() {
     productForm.reset();
+        toggleProductSizesOptions();
 
     clearPreviewObjectUrl();
 
