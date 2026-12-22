@@ -842,6 +842,15 @@ productForm.addEventListener("submit", async event => {
         return;
     }
 
+    // التحقق من اختيار حجم واحد على الأقل
+    if (
+        productHasSizes.checked &&
+        document.querySelectorAll('input[name="product-sizes"]:checked').length === 0
+    ) {
+        alert("يرجى اختيار حجم واحد على الأقل للمنتج");
+        return;
+    }
+
     const formData = new FormData();
 
     formData.append("name", name);
