@@ -123,19 +123,29 @@ const validateProductData = async (data, isUpdate = false) => {
         categoryId = null;
     }
 
-        let productSizes = sizes;
+    let productSizes = sizes;
 
     if (sizes !== undefined) {
+        let parsedSizes = sizes;
+
+        if (typeof sizes === "string") {
+            try {
+                parsedSizes = JSON.parse(sizes);
+            } catch {
+                parsedSizes = null;
+            }
+        }
+
         if (
-            !Array.isArray(sizes) ||
-            !sizes.every(size =>
+            !Array.isArray(parsedSizes) ||
+            !parsedSizes.every(size =>
                 ["رقيقة", "متوسطة", "خشينة"].includes(size)
             ) ||
-            new Set(sizes).size !== sizes.length
+            new Set(parsedSizes).size !== parsedSizes.length
         ) {
             errors.sizes = "خيارات الأحجام غير صالحة";
         } else {
-            productSizes = sizes;
+            productSizes = parsedSizes;
         }
     } else if (!isUpdate) {
         productSizes = [];
@@ -148,8 +158,10 @@ const validateProductData = async (data, isUpdate = false) => {
             price: productPrice,
             unit: productUnit,
             image_url: image_url?.trim() || null,
+
             available: productAvailable,
-            categoryId
+            categoryId,
+            sizes: productSizes
         }
     };
 };
@@ -246,11 +258,11 @@ const createProduct = async (req, res) => {
         }
 
         const result = await pool.query(
-            `INSERT INTO products
-            (store_id, name, description, price, unit, image_url, available, category_id)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-            RETURNING *`,
-            [
+
+            [`INSERT INTO products
+               (store_id, name, description, price, unit, image_url, available, category_id, sizes)
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+               RETURNING *`,
                 STORE_ID,
                 values.name,
                 values.description,
@@ -258,9 +270,10 @@ const createProduct = async (req, res) => {
                 values.unit,
                 values.image_url,
                 values.available ?? true,
-                values.categoryId
-            ]
-        );
+                values.categoryId,
+                values.sizes
+
+            ]);
 
         return res.status(201).json({
             success: true,
@@ -316,7 +329,8 @@ const updateProduct = async (req, res) => {
             "unit",
             "image_url",
             "available",
-            "category_id"
+            "category_id",
+            "sizes"
         ];
 
         const hasData = allowedFields.some(
@@ -343,11 +357,14 @@ const updateProduct = async (req, res) => {
             available: req.body.available ?? existing.available,
             category_id: Object.prototype.hasOwnProperty.call(req.body, "category_id")
                 ? req.body.category_id
-                : existing.category_id
+                : existing.category_id,
+            sizes: Object.prototype.hasOwnProperty.call(req.body, "sizes")
+                ? req.body.sizes
+                : existing.sizes
         };
 
-        const { errors, values } = await validateProductData(mergedData);
 
+        const { errors, values } = await validateProductData(mergedData, true);
         if (Object.keys(errors).length > 0) {
             return res.status(400).json({
                 success: false,
@@ -362,16 +379,17 @@ const updateProduct = async (req, res) => {
         }
 
         const result = await pool.query(
-            `UPDATE products
+             `UPDATE products
              SET name = $1,
-                 description = $2,
-                 price = $3,
-                 unit = $4,
-                 image_url = $5,
-                 available = $6,
-                 category_id = $7,
-                 updated_at = CURRENT_TIMESTAMP
-             WHERE id = $8 AND store_id = $9
+             description = $2,
+             price = $3,
+             unit = $4,
+             image_url = $5,
+              available = $6,
+             category_id = $7,
+             sizes = $8,
+             updated_at = CURRENT_TIMESTAMP
+             WHERE id = $9 AND store_id = $10
              RETURNING *`,
             [
                 values.name,
@@ -381,6 +399,7 @@ const updateProduct = async (req, res) => {
                 values.image_url,
                 values.available,
                 values.categoryId,
+                values.sizes,
                 productId,
                 STORE_ID
             ]
@@ -466,4 +485,4 @@ module.exports = {
     createProduct,
     updateProduct,
     deleteProduct
-};
+}
