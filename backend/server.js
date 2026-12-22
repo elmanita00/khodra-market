@@ -1,4 +1,3 @@
-
 require("dotenv").config({ path: __dirname + "/.env" });
 
 const express = require("express");
@@ -36,17 +35,24 @@ const orderRoutes = require("./src/routes/orderRoutes");
 const categoryRoutes = require("./src/routes/categoryRoutes");
 const faqRoutes = require("./src/routes/faqRoutes");
 
-// الصفحة الرئيسية
-app.get("/", (req, res) => {
-    res.send("Welcome to Khodra Market 🌿");
-});
-
-// ربط المسارات
+// ربط مسارات API
 app.use("/api/status", statusRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/faqs", faqRoutes);
+
+// إتاحة ملفات لوحة الإدارة على /admin
+app.use(
+    "/admin",
+    express.static(path.join(__dirname, "../admin"))
+);
+
+// إتاحة ملفات واجهة المتجر على المسار الرئيسي /
+app.use(
+    express.static(path.join(__dirname, "../frontend"))
+);
+
 // تشغيل السيرفر
 app.listen(PORT, () => {
     console.log(`Khodra Market server is running on port ${PORT}`);
