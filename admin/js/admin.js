@@ -866,6 +866,15 @@ productForm.addEventListener("submit", async event => {
     const categoryId = categorySelect.value;
 
     formData.append("category_id", categoryId);
+    const hasSizes = productHasSizes.checked;
+
+const selectedSizes = hasSizes
+    ? Array.from(
+        document.querySelectorAll('input[name="product-sizes"]:checked')
+      ).map(input => input.value)
+    : [];
+
+formData.append("sizes", JSON.stringify(selectedSizes));
 
     if (selectedImageFile) {
         formData.append("image", selectedImageFile);
