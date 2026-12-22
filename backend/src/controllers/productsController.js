@@ -26,7 +26,7 @@ const validateProductData = async (data, isUpdate = false) => {
         unit,
         image_url,
         available,
-        category_id
+        category_id,
         sizes
     } = data;
 
