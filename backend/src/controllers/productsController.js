@@ -27,6 +27,7 @@ const validateProductData = async (data, isUpdate = false) => {
         image_url,
         available,
         category_id
+        sizes
     } = data;
 
     const errors = {};
@@ -122,6 +123,23 @@ const validateProductData = async (data, isUpdate = false) => {
         categoryId = null;
     }
 
+        let productSizes = sizes;
+
+    if (sizes !== undefined) {
+        if (
+            !Array.isArray(sizes) ||
+            !sizes.every(size =>
+                ["رقيقة", "متوسطة", "خشينة"].includes(size)
+            ) ||
+            new Set(sizes).size !== sizes.length
+        ) {
+            errors.sizes = "خيارات الأحجام غير صالحة";
+        } else {
+            productSizes = sizes;
+        }
+    } else if (!isUpdate) {
+        productSizes = [];
+    }
     return {
         errors,
         values: {
