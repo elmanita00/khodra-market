@@ -277,7 +277,7 @@ navigationLinks.forEach(link => {
             loadCategories();
         }
         if (sectionId === "faqs") {
-    loadFaqs();
+            loadFaqs();
         }
     });
 });
@@ -329,7 +329,7 @@ async function loadCategories() {
                     `منتجات تصنيف: ${selectedCategoryName}`;
             }
         }
-    filterCategories();
+        filterCategories();
 
     } catch (error) {
         console.error("خطأ في تحميل التصنيفات:", error);
@@ -469,16 +469,15 @@ function renderProductCards(products, container, trackId) {
         return `
             <div class="product-card">
 
-                ${
-                    imageUrl
-                        ? `<img
+                ${imageUrl
+                ? `<img
                             class="product-card-image"
                             src="${imageUrl}"
                             alt="${escapeHTML(product.name)}"
                             loading="lazy"
                         >`
-                        : ""
-                }
+                : ""
+            }
 
                 <h3>${escapeHTML(product.name)}</h3>
 
@@ -730,7 +729,7 @@ categoryProductsSearch.addEventListener(
 
 function resetProductForm() {
     productForm.reset();
-        toggleProductSizesOptions();
+    toggleProductSizesOptions();
 
     clearPreviewObjectUrl();
 
@@ -868,13 +867,13 @@ productForm.addEventListener("submit", async event => {
     formData.append("category_id", categoryId);
     const hasSizes = productHasSizes.checked;
 
-const selectedSizes = hasSizes
-    ? Array.from(
-        document.querySelectorAll('input[name="product-sizes"]:checked')
-      ).map(input => input.value)
-    : [];
+    const selectedSizes = hasSizes
+        ? Array.from(
+            document.querySelectorAll('input[name="product-sizes"]:checked')
+        ).map(input => input.value)
+        : [];
 
-formData.append("sizes", JSON.stringify(selectedSizes));
+    formData.append("sizes", JSON.stringify(selectedSizes));
 
     if (selectedImageFile) {
         formData.append("image", selectedImageFile);
@@ -908,42 +907,42 @@ formData.append("sizes", JSON.stringify(selectedSizes));
         }
 
         alert(data.message || "تم حفظ المنتج بنجاح");
-  // الاحتفاظ بالتصنيف واسمه قبل إعادة ضبط النموذج
-const returnCategoryId = productFormCategoryId;
-const returnCategoryName = selectedCategoryName;
+        // الاحتفاظ بالتصنيف واسمه قبل إعادة ضبط النموذج
+        const returnCategoryId = productFormCategoryId;
+        const returnCategoryName = selectedCategoryName;
 
-productFormContainer.hidden = true;
+        productFormContainer.hidden = true;
 
-resetProductForm();
+        resetProductForm();
 
-await loadProducts();
+        await loadProducts();
 
-if (returnCategoryId != null) {
+        if (returnCategoryId != null) {
 
-    // الانتقال إلى قسم التصنيفات
-    sections.forEach(section => {
-        section.classList.remove("active");
-    });
+            // الانتقال إلى قسم التصنيفات
+            sections.forEach(section => {
+                section.classList.remove("active");
+            });
 
-    document.getElementById("categories").classList.add("active");
+            document.getElementById("categories").classList.add("active");
 
-    navigationLinks.forEach(link => {
-        const isCategories =
-            link.dataset.section === "categories";
+            navigationLinks.forEach(link => {
+                const isCategories =
+                    link.dataset.section === "categories";
 
-        link.classList.toggle("active", isCategories);
+                link.classList.toggle("active", isCategories);
 
-        if (isCategories) {
-            pageTitle.textContent = link.textContent.trim();
+                if (isCategories) {
+                    pageTitle.textContent = link.textContent.trim();
+                }
+            });
+
+            // فتح نفس التصنيف مباشرة دون طلب إضافي
+            await openCategoryDetails(
+                returnCategoryId,
+                returnCategoryName
+            );
         }
-    });
-
-    // فتح نفس التصنيف مباشرة دون طلب إضافي
-    await openCategoryDetails(
-        returnCategoryId,
-        returnCategoryName
-    );
-}
     } catch (error) {
         console.error("خطأ في حفظ المنتج:", error);
 
@@ -993,7 +992,17 @@ async function editProduct(productId, fromCategory = false) {
 
         document.getElementById("product-available").checked =
             Boolean(product.available);
+        const savedSizes = Array.isArray(product.sizes)
+            ? product.sizes
+            : [];
 
+        productHasSizes.checked = savedSizes.length > 0;
+
+        document.querySelectorAll('input[name="product-sizes"]').forEach(input => {
+            input.checked = savedSizes.includes(input.value);
+        });
+
+        toggleProductSizesOptions();
         categorySelect.value = product.category_id || "";
 
         currentImageUrl = product.image_url || "";

@@ -258,11 +258,11 @@ const createProduct = async (req, res) => {
         }
 
         const result = await pool.query(
-
-            [`INSERT INTO products
-               (store_id, name, description, price, unit, image_url, available, category_id, sizes)
-               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-               RETURNING *`,
+            `INSERT INTO products
+     (store_id, name, description, price, unit, image_url, available, category_id, sizes)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+     RETURNING *`,
+            [
                 STORE_ID,
                 values.name,
                 values.description,
@@ -272,9 +272,8 @@ const createProduct = async (req, res) => {
                 values.available ?? true,
                 values.categoryId,
                 values.sizes
-
-            ]);
-
+            ]
+        );
         return res.status(201).json({
             success: true,
             message: "تمت إضافة المنتج بنجاح",
@@ -379,7 +378,7 @@ const updateProduct = async (req, res) => {
         }
 
         const result = await pool.query(
-             `UPDATE products
+            `UPDATE products
              SET name = $1,
              description = $2,
              price = $3,
