@@ -34,6 +34,7 @@ const productRoutes = require("./src/routes/productRoutes");
 const orderRoutes = require("./src/routes/orderRoutes");
 const categoryRoutes = require("./src/routes/categoryRoutes");
 const faqRoutes = require("./src/routes/faqRoutes");
+const settingsRoutes = require("./src/routes/settingsRoutes");
 
 // ربط مسارات API
 app.use("/api/status", statusRoutes);
@@ -41,6 +42,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/faqs", faqRoutes);
+app.use("/api/settings", settingsRoutes);
 
 // إتاحة ملفات لوحة الإدارة على /admin
 app.use(
