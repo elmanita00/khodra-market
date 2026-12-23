@@ -4,6 +4,9 @@
 // ==========================================
 
 const API_BASE_URL = `http://${window.location.hostname}:3000/api`;
+// أزرار الاتصال المباشر
+const headerCallButton = document.getElementById("header-call-button");
+const cartCallButton = document.getElementById("cart-call-button");
 const SERVER_URL = `http://${window.location.hostname}:3000`;
 
 let products = [];
@@ -29,6 +32,44 @@ const floatingCartButton = document.getElementById("floating-cart");
 const floatingCartCount = document.getElementById("floating-cart-count");
 
 const cartItems = [];
+
+// ==========================================
+// تحميل رقم الهاتف وربط أزرار الاتصال
+// ==========================================
+
+async function loadStorePhoneNumber() {
+    try {
+        const response = await fetch(`${API_BASE_URL}/settings`);
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("تعذر تحميل رقم هاتف المتجر");
+        }
+
+        const phoneNumber = String(
+            data.settings?.phone_number || ""
+        ).trim();
+
+        if (!phoneNumber) {
+            headerCallButton.hidden = true;
+            cartCallButton.hidden = true;
+            return;
+        }
+
+        const phoneLink = `tel:${phoneNumber.replace(/[\s()-]/g, "")}`;
+
+        headerCallButton.href = phoneLink;
+        cartCallButton.href = phoneLink;
+
+        headerCallButton.hidden = false;
+        cartCallButton.hidden = false;
+
+    } catch (error) {
+        console.error("خطأ في تحميل رقم هاتف المتجر:", error);
+        headerCallButton.hidden = true;
+        cartCallButton.hidden = true;
+    }
+}
 
 
 // ==========================================
@@ -1241,11 +1282,11 @@ if (faqList) {
 
 // ضبط العداد عند فتح الصفحة
 updateFloatingCartCount();
-
 async function initializeStore() {
     await loadCategories();
     await loadProducts();
     await loadFaqs();
+    await loadStorePhoneNumber();
 }
 
 initializeStore();
