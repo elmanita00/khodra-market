@@ -458,16 +458,37 @@
 
         </section>
 
-        <!-- إعدادات المتجر -->
-        <section class="admin-section" id="settings">
+      
+<!-- إعدادات المتجر -->
+<section class="admin-section" id="settings">
 
-            <h2>إعدادات المتجر</h2>
+    <h2>إعدادات المتجر</h2>
 
-            <p>
-                سيتم تجهيز إعدادات المتجر في المرحلة القادمة.
-            </p>
+    <form id="store-settings-form">
 
-        </section>
+        <label for="store-phone-number">
+            رقم هاتف المتجر
+        </label>
+
+        <input
+            type="tel"
+            id="store-phone-number"
+            maxlength="30"
+            placeholder="أدخل رقم هاتف المتجر"
+            autocomplete="tel"
+            dir="ltr"
+        >
+
+        <button type="submit" id="save-store-settings">
+            حفظ الإعدادات
+        </button>
+
+        <p id="store-settings-message" role="status"></p>
+
+    </form>
+
+</section>
+
 
     </main>
 

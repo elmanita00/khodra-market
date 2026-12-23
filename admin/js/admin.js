@@ -58,6 +58,12 @@ const categoriesSearch = document.getElementById("categories-search");
 const faqsForm = document.getElementById("faqs-form");
 const saveFaqsButton = document.getElementById("save-faqs");
 
+// عناصر إعدادات المتجر
+const storeSettingsForm = document.getElementById("store-settings-form");
+const storePhoneNumber = document.getElementById("store-phone-number");
+const saveStoreSettingsButton = document.getElementById("save-store-settings");
+const storeSettingsMessage = document.getElementById("store-settings-message");
+
 // ======================================
 // متغيرات عامة
 // ======================================
@@ -278,6 +284,9 @@ navigationLinks.forEach(link => {
         }
         if (sectionId === "faqs") {
             loadFaqs();
+        }
+        if (sectionId === "settings") {
+            loadStoreSettings();
         }
     });
 });
@@ -1372,6 +1381,86 @@ categoriesList.addEventListener("click", async event => {
         }
     }
 });
+
+
+// ======================================
+// تحميل إعدادات المتجر
+// ======================================
+
+async function loadStoreSettings() {
+    try {
+        const response = await fetch(`${API_URL}/settings`);
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            storeSettingsMessage.textContent =
+                data.message || "تعذر تحميل إعدادات المتجر";
+            return;
+        }
+
+        storePhoneNumber.value =
+            data.settings.phone_number || "";
+
+        storeSettingsMessage.textContent = "";
+
+    } catch (error) {
+        console.error("خطأ في تحميل إعدادات المتجر:", error);
+
+        storeSettingsMessage.textContent =
+            "تعذر الاتصال بالسيرفر أثناء تحميل الإعدادات";
+    }
+}
+
+// ======================================
+// حفظ إعدادات المتجر
+// ======================================
+
+storeSettingsForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const phoneNumber = storePhoneNumber.value.trim();
+
+    if (phoneNumber.length > 30) {
+        alert("رقم الهاتف طويل جداً");
+        return;
+    }
+
+    saveStoreSettingsButton.disabled = true;
+    storeSettingsMessage.textContent = "جاري حفظ الإعدادات...";
+
+    try {
+        const response = await fetch(`${API_URL}/settings`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                phone_number: phoneNumber
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            storeSettingsMessage.textContent =
+                data.message || "تعذر حفظ الإعدادات";
+            return;
+        }
+
+        storeSettingsMessage.textContent =
+            "تم حفظ رقم الهاتف بنجاح";
+
+    } catch (error) {
+        console.error("خطأ في حفظ إعدادات المتجر:", error);
+
+        storeSettingsMessage.textContent =
+            "تعذر الاتصال بالسيرفر أثناء الحفظ";
+
+    } finally {
+        saveStoreSettingsButton.disabled = false;
+    }
+});
+
 // ======================================
 // تحميل الأسئلة الشائعة
 // ======================================
